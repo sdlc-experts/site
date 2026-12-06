@@ -1,103 +1,81 @@
-/* Shared styles for SDLC Experts inner pages (the home page keeps its own inline copy). */
-:root{
-  --ink:#17151F; --paper:#F2F3F7; --white:#FFFFFF;
-  --lilac:#C9B8FF; --lilac-soft:#E6DEFF; --blue:#3355FF; --mint:#9EF0C8; --tangerine:#FF6B3D;
-  --muted:#4A4658;
-  --display:'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
-  --body:'Instrument Sans', system-ui, sans-serif;
-  --line:2px solid var(--ink);
-  --pop:6px 6px 0 var(--ink);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
-h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.02em}
-h1{font-weight:800;font-size:clamp(2.4rem,6vw,4.6rem);line-height:.98;letter-spacing:-.03em;max-width:16ch}
-h2{font-weight:800;font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.05;max-width:24ch}
-h3{font-weight:600;font-size:1.3rem;line-height:1.2}
-p{margin:0}
-.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
-.narrow{max-width:760px}
+/* sdlc-experts.com page layout only.
+   Colors, fonts and every shared component come from the SDLC Experts design system,
+   linked before this file: https://sdlc-experts.github.io/design/ (rules: DESIGN.md).
+   Never hardcode a color or font here; use var(--token). */
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:var(--line);border-radius:999px;font-family:var(--body);font-weight:600;font-size:1.05rem;text-decoration:none;background:var(--ink);color:var(--white);box-shadow:4px 4px 0 var(--ink);transition:transform .12s ease, box-shadow .12s ease}
-.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
-.btn-light{background:var(--white);color:var(--ink)}
-.btn-cta{background:var(--tangerine);color:var(--ink)}
-.sticker{display:inline-block;align-self:flex-start;padding:5px 12px;border:var(--line);border-radius:999px;background:var(--white);color:var(--ink);font-size:.85rem;font-weight:600;line-height:1.3}
-.card{background:var(--white);color:var(--ink);border:var(--line);border-radius:18px;box-shadow:var(--pop);padding:28px;display:flex;flex-direction:column;gap:12px}
-.card p,.card li{color:var(--muted)}
-.card.lilac{background:var(--lilac)}
-.card.lilac p,.card.lilac li{color:var(--ink)}
-.card.mint{background:var(--mint)}
-.card.mint p,.card.mint li{color:var(--ink)}
-.card.ink{background:var(--ink);color:var(--white)}
-.card.ink p,.card.ink li{color:#D7D4E3}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-ul.list,ol.list{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+/* TODO(design PR #2): remove after merge. Fallback for the v1.2 additions the site uses
+   (https://github.com/sdlc-experts/design/pull/2), identical to what that PR adds. */
+body.landing{line-height:1.55}
+:where(.landing) h1{font-size:clamp(2.9rem,7.4vw,6.4rem);line-height:.95;letter-spacing:-.035em;max-width:13ch}
+:where(.landing) h2{font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.02;max-width:20ch}
+:where(.landing) h3{font-size:1.45rem;line-height:1.15}
+:where(.landing) .card{padding:32px;gap:14px}
+:where(.landing) .price{font-size:2.8rem}
+@media (max-width:640px){:where(.landing) .card{padding:24px}}
+.person{display:flex;flex-direction:row;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.person img{width:120px;height:120px;border:var(--line);border-radius:50%;object-fit:cover;flex:0 0 120px;background:var(--lilac-soft)}
+.person-body{flex:1 1 220px;display:flex;flex-direction:column;gap:10px}
+.person .role{font-weight:600;color:var(--ink)}
+.person .links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.page-hero.mint{background:var(--mint)}
+/* end TODO(design PR #2) */
 
-.site-header{background:var(--lilac)}
-.site-header .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px}
-.logo{font-family:var(--display);font-weight:800;font-size:1.6rem;letter-spacing:-.03em;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
-.logo-mark{width:34px;height:34px;display:block}
-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-nav a.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:500}
-nav a.nav-link:hover,nav a.nav-link[aria-current]{text-decoration:underline}
-nav .btn{min-height:46px;padding:0 20px;margin-left:8px;font-size:1rem}
+/* ---------- Home ---------- */
+.hero{padding:64px 0 120px;position:relative;overflow:hidden}
+.hero .wrap{position:relative}
+.hero .lead{font-size:1.25rem;max-width:56ch;margin-top:32px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px;align-items:center}
+.hero .served{margin-top:28px;font-weight:500}
+.hero-video{margin:56px 0 0;max-width:960px}
+.hero-video figcaption{margin-top:16px;font-weight:500}
+.problems .card h3{font-size:1.35rem}
+.build .card .tagline{font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1.1;color:var(--ink);margin-top:auto}
+.build .card .more{font-weight:600;color:var(--ink)}
+.packages .more{font-weight:600;margin-top:auto}
+.packages .card .btn{margin-top:auto;align-self:flex-start}
+.addons{margin-top:32px}
+.addons .card{background:var(--lilac-soft);box-shadow:var(--pop-sm);padding:24px;gap:8px}
+.addons strong{font-family:var(--display);font-weight:800;font-size:1.3rem}
+.staffing{grid-column:1 / -1}
+.staffing h3{font-size:1.45rem}
+.term .staffing-h{font-family:inherit;font-size:1rem;font-weight:400;letter-spacing:0;color:var(--ink-dim)}
+.book h2{font-size:clamp(2.6rem,6.4vw,5.4rem);line-height:.95;max-width:14ch}
+.book .lead{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,4vw,3rem);line-height:1.05;letter-spacing:-.025em;max-width:24ch;margin:0}
+.book .actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:40px}
+.book .fine{margin-top:32px;font-weight:500}
+@media (max-width:640px){.hero{padding:32px 0 80px}}
 
-.page-hero{background:var(--lilac);padding:48px 0 88px}
-.page-hero .kicker{font-weight:600;margin-bottom:18px}
-.page-hero .lead{font-size:1.22rem;max-width:58ch;margin-top:28px}
-.page-hero .actions,.cta .actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
-.section{padding:80px 0}
-.section.white{background:var(--white)}
-.section.mint{background:var(--mint)}
-.prose{display:flex;flex-direction:column;gap:18px}
-.prose h2{margin-top:28px}
-.prose h2:first-child{margin-top:0}
-.prose p,.prose li{color:var(--muted)}
-.prose strong{color:var(--ink)}
-.steps{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:s}
-.steps li{position:relative;padding:18px 20px 18px 72px;border:var(--line);border-radius:16px;background:var(--white);box-shadow:4px 4px 0 var(--ink);color:var(--muted)}
-.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:16px;width:38px;height:38px;border:var(--line);border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;background:var(--lilac);color:var(--ink)}
-.steps li.gate{background:var(--ink);color:#D7D4E3}
-.steps li.gate::before{background:var(--mint)}
-.steps li.gate strong{color:var(--white)}
-.gate-tag{display:inline-block;margin-right:10px;padding:2px 10px;border:2px solid var(--mint);border-radius:999px;background:var(--mint);color:var(--ink);font-size:.8rem;font-weight:700;letter-spacing:.02em;vertical-align:2px}
-.cta :focus-visible{outline-color:var(--ink)}
-.card.ink :focus-visible,footer :focus-visible{outline-color:var(--white)}
-@media (prefers-contrast:more){
-  :root{--muted:var(--ink)}
-  .card.ink p,.card.ink li,.steps li.gate,footer{color:#FFFFFF}
-  :focus-visible{outline-width:4px}
-}
-@media (forced-colors:active){.gate-tag{border-color:CanvasText}}
-.price{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1;letter-spacing:-.03em}
-.price small{font-family:var(--body);font-weight:500;font-size:1rem;letter-spacing:0;color:var(--ink)}
-.cta{background:var(--tangerine);padding:80px 0}
-.cta h2{max-width:22ch}
-.cta .fine{margin-top:28px;font-weight:500}
+/* ---------- Coding agent ---------- */
+.caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px}
+.caps .card h3{font-size:1.25rem}
+.caps .num{font-family:var(--display);font-weight:800;font-size:.95rem;color:var(--muted)}
+.section .head{display:block;margin-bottom:0}
+.section .head p{margin-top:14px;max-width:60ch;color:var(--muted)}
+.section.mint .head p{color:var(--ink)}
+.layer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:36px}
+.layer .card{gap:8px}
+.layer .card h3{font-size:1.1rem}
+@media (max-width:980px){.caps{grid-template-columns:minmax(0,1fr)}.layer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.layer{grid-template-columns:minmax(0,1fr)}}
 
-footer{background:var(--ink);color:#D7D4E3;font-size:.95rem}
-footer .wrap{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:8px 24px}
+/* ---------- Video ---------- */
+.page-hero .video-frame{margin-top:40px}
 
-@media (max-width:980px){.grid2{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){
-  body{font-size:17px}
-  .wrap{padding:0 20px}
-  .section,.cta{padding:60px 0}
-  .page-hero{padding:28px 0 64px}
-  nav a.nav-link{display:none}
-  .card{padding:22px}
-  .site-header .wrap{flex-wrap:nowrap;gap:10px}
-  .logo{font-size:1.25rem;gap:8px}
-  .logo-mark{width:28px;height:28px}
-  nav .btn{min-height:44px;padding:0 14px;margin-left:0;font-size:.95rem;white-space:nowrap}
-  .actions .btn{flex:1 1 100%}
-}
-.skip{position:absolute;left:-9999px;top:12px;z-index:100;padding:10px 18px;border:2px solid #17151F;border-radius:999px;background:#FFFFFF;color:#17151F;font-weight:600;text-decoration:none}
-.skip:focus{left:16px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* ---------- Document pages (privacy, accessibility, thanks): <body class="doc"> ---------- */
+.doc .wrap{max-width:760px}
+.doc header{background:var(--lilac)}
+.doc header .wrap,.doc footer .wrap{max-width:var(--wrap)}
+.doc header .wrap{padding-top:22px;padding-bottom:22px}
+.doc main .wrap{padding-top:72px;padding-bottom:96px}
+.doc h1,.doc h2{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1}
+.doc h1,.doc h2{max-width:none}
+.doc main p{margin:1em 0}
+.doc footer .wrap{display:block}
+.doc h1{font-size:clamp(2.4rem,6vw,4rem);margin:0 0 24px}
+.doc h2{font-size:1.5rem;letter-spacing:-.02em;margin:40px 0 10px}
+.doc p,.doc li{color:var(--muted)}
+.doc ul{padding-inline-start:22px;padding-left:0;padding-right:0}
+.doc hr{border:0;border-top:var(--line);margin:64px 0}
+.he,.he h1,.he h2{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif} /* design-ok: Hebrew text needs a font with Hebrew letters */
+.he h1,.he h2{letter-spacing:0}
+@media (max-width:640px){.doc main .wrap{padding-top:44px;padding-bottom:64px}}
