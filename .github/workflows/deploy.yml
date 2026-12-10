@@ -1,0 +1,29 @@
+name: Deploy
+
+# Publishes sdlc-experts.com to its own S3 bucket and CloudFront distribution (stack sdlc-site, see infra/).
+# No AWS key is stored anywhere: GitHub's OIDC token lets this repo's main branch, and nothing else, assume
+# a role that can only touch this repo's bucket and distribution.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: arn:aws:iam::923926943235:role/sdlc-site-github-deploy
+          aws-region: eu-north-1
+      - run: bash infra/publish.sh

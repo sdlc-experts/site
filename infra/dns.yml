@@ -1,0 +1,148 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >
+  sdlc-dns: the sdlc-experts.com DNS zone (moved from GoDaddy's DNS; the domain stays registered at GoDaddy).
+  sdlc-experts.com and www point at the site's CloudFront (stack sdlc-site). Every other record is copied
+  unchanged from GoDaddy: Zoho Mail, and lens's records (lens's own stack, sdlc-lens, is not touched).
+  Add a record here, in a pull request, when another app needs one.
+
+Parameters:
+  SiteDistributionDomain:
+    Type: String
+    Description: The sdlc-site stack's DistributionDomain output.
+    AllowedPattern: ^[a-z0-9]+\.cloudfront\.net$
+  SiteCertValidationName:
+    Type: String
+    Description: The CNAME name that validates the site's certificate for sdlc-experts.com (ACM prints it).
+  SiteCertValidationValue:
+    Type: String
+  WwwCertValidationName:
+    Type: String
+    Description: The same for www.sdlc-experts.com.
+  WwwCertValidationValue:
+    Type: String
+
+Conditions:
+  WwwHasOwnValidation: !Not [!Equals [!Ref WwwCertValidationName, !Ref SiteCertValidationName]]
+
+Mappings:
+  CloudFront:
+    Zone: { Id: Z2FDTNDATAQYW2 } # The fixed hosted zone ID of every CloudFront distribution
+
+Resources:
+  Zone:
+    Type: AWS::Route53::HostedZone
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: sdlc-experts.com
+      HostedZoneConfig: { Comment: sdlc-experts.com (stack sdlc-dns) }
+      HostedZoneTags: [{ Key: app, Value: dns }]
+
+  # ---------- The site ----------
+  ApexA:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref Zone
+      Name: sdlc-experts.com.
+      Type: A
+      AliasTarget: { DNSName: !Ref SiteDistributionDomain, HostedZoneId: !FindInMap [CloudFront, Zone, Id] }
+  ApexAAAA:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref Zone
+      Name: sdlc-experts.com.
+      Type: AAAA
+      AliasTarget: { DNSName: !Ref SiteDistributionDomain, HostedZoneId: !FindInMap [CloudFront, Zone, Id] }
+  WwwA:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref Zone
+      Name: www.sdlc-experts.com.
+      Type: A
+      AliasTarget: { DNSName: !Ref SiteDistributionDomain, HostedZoneId: !FindInMap [CloudFront, Zone, Id] }
+  WwwAAAA:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref Zone
+      Name: www.sdlc-experts.com.
+      Type: AAAA
+      AliasTarget: { DNSName: !Ref SiteDistributionDomain, HostedZoneId: !FindInMap [CloudFront, Zone, Id] }
+  SiteCertValidation:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref Zone
+      Name: !Ref SiteCertValidationName
+      Type: CNAME
+      TTL: '3600'
+      ResourceRecords: [!Ref SiteCertValidationValue]
+  WwwCertValidation:
+    Type: AWS::Route53::RecordSet
+    Condition: WwwHasOwnValidation
+    Properties:
+      HostedZoneId: !Ref Zone
+      Name: !Ref WwwCertValidationName
+      Type: CNAME
+      TTL: '3600'
+      ResourceRecords: [!Ref WwwCertValidationValue]
+
+  # ---------- Lens (copied from GoDaddy, unchanged) ----------
+  Lens:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref Zone
+      Name: lens.sdlc-experts.com.
+      Type: CNAME
+      TTL: '3600'
+      ResourceRecords: [dkle2hzs7ymhf.cloudfront.net]
+  LensCertValidation:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref Zone
+      Name: _0a1a2c05810d2936217caa66fc9beb38.lens.sdlc-experts.com.
+      Type: CNAME
+      TTL: '3600'
+      ResourceRecords: [_d5948a49402a5b51425c71b65532672d.wzccmgtwzk.acm-validations.aws.]
+
+  # ---------- Zoho Mail (copied from GoDaddy, unchanged) ----------
+  Mx:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref Zone
+      Name: sdlc-experts.com.
+      Type: MX
+      TTL: '3600'
+      ResourceRecords: ['10 mx.zoho.com.', '20 mx2.zoho.com.', '50 mx3.zoho.com.']
+  ApexTxt:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref Zone
+      Name: sdlc-experts.com.
+      Type: TXT
+      TTL: '3600'
+      ResourceRecords:
+        - '"v=spf1 include:zohomail.com ~all"'
+        - '"zoho-verification=zb35750657.zmverify.zoho.com"'
+  Dkim:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref Zone
+      Name: zmail._domainkey.sdlc-experts.com.
+      Type: TXT
+      TTL: '3600'
+      ResourceRecords:
+        - '"v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCl9CwKx8sJBNhfqzXWW1HDPSKcYesUTPhNMDgZvLOF+qC9ZGUlwlFHyyerj4/MSFici3JXSy61cQFGpObxFE+RaXEPRVYc5FK9D+xHaNutaeV1Sw6sjlAxbEBKesZo/xSYFlDbKpWZYlkeTHyS9We5fWk0iwZ3xkg3sXyBb2erKwIDAQAB"'
+  Dmarc:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref Zone
+      Name: _dmarc.sdlc-experts.com.
+      Type: TXT
+      TTL: '3600'
+      ResourceRecords: ['"v=DMARC1; p=none; rua=mailto:hello@sdlc-experts.com"']
+
+Outputs:
+  HostedZoneId:
+    Value: !Ref Zone
+  NameServers:
+    Description: Set these as the domain's nameservers at GoDaddy (Nameservers, "I'll use my own nameservers").
+    Value: !Join [' ', !GetAtt Zone.NameServers]
