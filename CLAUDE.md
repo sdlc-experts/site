@@ -1,6 +1,14 @@
 # sdlc-experts.com
 
-Static site on GitHub Pages (custom domain in `CNAME`). No build step: edit the HTML and CSS directly.
+Static site. No build step: edit the HTML and CSS directly.
+
+## Hosting
+
+- Served from AWS (account sdlc-experts, region eu-north-1): a private S3 bucket behind CloudFront, stack `sdlc-site`, defined in `infra/site.yml`. The DNS zone is Route 53, stack `sdlc-dns` (`infra/dns.yml`); the domain is registered at GoDaddy, whose nameservers point at Route 53.
+- Every push to `main` publishes the repo through `.github/workflows/deploy.yml` (`infra/publish.sh`). The pipeline's role can only write this site's bucket and refresh this site's distribution.
+- `/design/*` is the design system, forwarded to its own distribution (stack `sdlc-design`, in sdlc-experts/design). Lens (stack `sdlc-lens`) is separate. Never change another app's stack from here.
+- Infrastructure changes are made by an admin running `bash infra/setup.sh` (AWS CloudShell in eu-north-1), never by the pipeline.
+- `/page` redirects to `/page/`, `www` redirects to the bare domain, and a missing page shows `404.html` (the CloudFront function in `infra/site.yml`).
 
 ## Design
 
