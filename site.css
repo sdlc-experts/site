@@ -1,6 +1,6 @@
 /* sdlc-experts.com page layout only.
    Colors, fonts and every shared component come from the SDLC Experts design system,
-   linked before this file: https://sdlc-experts.github.io/design/ (rules: DESIGN.md).
+   linked before this file: https://sdlc-experts.com/design/ (rules: DESIGN.md).
    Never hardcode a color or font here; use var(--token). */
 
 /* TODO(design PR #2): remove after merge. Fallback for the v1.2 additions the site uses
