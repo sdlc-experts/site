@@ -3,23 +3,6 @@
    linked before this file: https://sdlc-experts.github.io/design/ (rules: DESIGN.md).
    Never hardcode a color or font here; use var(--token). */
 
-/* TODO(design PR #2): remove after merge. Fallback for the v1.2 additions the site uses
-   (https://github.com/sdlc-experts/design/pull/2), identical to what that PR adds. */
-body.landing{line-height:1.55}
-:where(.landing) h1{font-size:clamp(2.9rem,7.4vw,6.4rem);line-height:.95;letter-spacing:-.035em;max-width:13ch}
-:where(.landing) h2{font-size:clamp(2rem,4.2vw,3.4rem);line-height:1.02;max-width:20ch}
-:where(.landing) h3{font-size:1.45rem;line-height:1.15}
-:where(.landing) .card{padding:32px;gap:14px}
-:where(.landing) .price{font-size:2.8rem}
-@media (max-width:640px){:where(.landing) .card{padding:24px}}
-.person{display:flex;flex-direction:row;flex-wrap:wrap;gap:24px;align-items:flex-start}
-.person img{width:120px;height:120px;border:var(--line);border-radius:50%;object-fit:cover;flex:0 0 120px;background:var(--lilac-soft)}
-.person-body{flex:1 1 220px;display:flex;flex-direction:column;gap:10px}
-.person .role{font-weight:600;color:var(--ink)}
-.person .links{display:flex;flex-wrap:wrap;gap:6px 20px}
-.page-hero.mint{background:var(--mint)}
-/* end TODO(design PR #2) */
-
 /* ---------- Home ---------- */
 .hero{padding:64px 0 120px;position:relative;overflow:hidden}
 .hero .wrap{position:relative}
